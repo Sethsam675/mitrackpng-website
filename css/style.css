@@ -1786,3 +1786,208 @@ footer a {
         transform: none;
     }
 }
+
+/* =========================
+   UI REFINEMENTS (Dec 2026)
+   Compact header, readable headline, status badges,
+   aligned cards, tighter spacing, WhatsApp + call bar
+========================= */
+
+/* Compact header */
+.logo,
+nav .logo {
+    height: 52px;
+    width: auto;
+}
+
+nav {
+    padding: 6px 20px;
+}
+
+@media (min-width: 721px) and (max-width: 1024px) {
+    nav .logo { height: 48px; }
+}
+
+@media (max-width: 720px) {
+    nav .logo { height: 42px; }
+    nav { padding: 6px 10px; }
+}
+
+/* Readable headline: solid gold, highlighted phrase in blue */
+.hero h1 {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
+    color: var(--primary-gold);
+}
+
+.hero h1 .accent {
+    color: var(--light-blue);
+    white-space: nowrap;
+}
+
+/* Map statuses as badges, not input-like boxes */
+.map-info {
+    justify-content: center;
+}
+
+.map-info span,
+.map-info .status-badge {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #e6e6e6;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+}
+
+.map-info .status-dot,
+.status-dot {
+    flex: none;
+    padding: 0;
+    border: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--light-blue);
+    box-shadow: 0 0 0 3px rgba(77, 166, 255, 0.2);
+}
+
+.status-dot.is-active {
+    background: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+    animation: status-pulse 2s ease-in-out infinite;
+}
+
+.status-dot.is-moving {
+    background: var(--primary-gold);
+    box-shadow: 0 0 0 3px rgba(245, 196, 0, 0.22);
+}
+
+@keyframes status-pulse {
+    50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.05); }
+}
+
+@media (max-width: 720px) {
+    .map-info span,
+    .map-info .status-badge {
+        flex-basis: auto;
+    }
+}
+
+/* Cards fill their grid cell so rows line up */
+.section .grid > .card {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Tighter vertical rhythm between sections */
+.section {
+    padding: 72px 20px;
+}
+
+@media (max-width: 900px) {
+    .section { padding: 56px 18px; }
+}
+
+/* Floating WhatsApp button */
+.wa-float {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1100;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px 12px 14px;
+    border-radius: 999px;
+    background: #25d366;
+    color: #06240f;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wa-float svg {
+    width: 26px;
+    height: 26px;
+    flex: none;
+}
+
+.wa-float:hover,
+.wa-float:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* Sticky call bar (mobile only) */
+.call-bar {
+    display: none;
+}
+
+@media (max-width: 720px) {
+    .call-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1090;
+        display: flex;
+        gap: 8px;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(5, 8, 14, 0.95);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .call-bar a {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 46px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 15px;
+        text-decoration: none;
+    }
+
+    .call-bar .call-now {
+        background: var(--primary-gold);
+        color: #111;
+    }
+
+    .call-bar .call-wa {
+        background: #25d366;
+        color: #06240f;
+    }
+
+    .call-bar svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* The bar already has WhatsApp on mobile */
+    .wa-float {
+        display: none;
+    }
+
+    /* Keep the footer visible above the bar */
+    body.has-call-bar {
+        padding-bottom: calc(70px + env(safe-area-inset-bottom));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .status-dot.is-active { animation: none; }
+}
