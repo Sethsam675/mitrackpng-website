@@ -10,7 +10,7 @@ Static marketing website for MiTrack PNG tracking, CCTV, monitoring, and securit
 - `contact.html` - Contact form and contact details.
 - `css/style.css` - Shared responsive styling.
 - `js/main.js` - Menu toggle, reveal animations, and contact form AJAX fallback.
-- `assets/images/` - Logo, background, and map imagery.
+- `assets/images/` - Logo, background, map, team and gallery images (WebP, resized for the web).
 - `scripts/` - Lightweight validation checks.
 
 ## Preview

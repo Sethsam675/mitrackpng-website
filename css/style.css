@@ -53,7 +53,7 @@ body.home-page::before {
     inset: -28px;
     width: auto;
     height: auto;
-    background: linear-gradient(130deg, rgba(5, 5, 5, 0.9) 0%, rgba(10, 10, 10, 0.82) 36%, rgba(13, 27, 42, 0.78) 68%, rgba(2, 6, 23, 0.92) 100%), radial-gradient(ellipse 80% 60% at 20% 30%, rgba(13, 110, 253, 0.2) 0%, transparent 50%), radial-gradient(ellipse 70% 80% at 80% 20%, rgba(245, 196, 0, 0.1) 0%, transparent 45%), url("../assets/images/background_img.jpg") center / cover no-repeat;
+    background: linear-gradient(130deg, rgba(5, 5, 5, 0.9) 0%, rgba(10, 10, 10, 0.82) 36%, rgba(13, 27, 42, 0.78) 68%, rgba(2, 6, 23, 0.92) 100%), radial-gradient(ellipse 80% 60% at 20% 30%, rgba(13, 110, 253, 0.2) 0%, transparent 50%), radial-gradient(ellipse 70% 80% at 80% 20%, rgba(245, 196, 0, 0.1) 0%, transparent 45%), url("../assets/images/background_img.webp") center / cover no-repeat;
     opacity: 0.8;
     filter: blur(18px) saturate(1.08);
     transform: scale(1.03);
@@ -1128,6 +1128,7 @@ nav {
 
 .map-container img {
     width: 100%;
+    height: auto;
     border-radius: 8px;
 }
 
